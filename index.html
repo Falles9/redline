@@ -759,15 +759,34 @@
 
           this.formOpenedAt = Date.now();
 
-          const io = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
-            });
-          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-          document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+          const revealAll = () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+
+          if (!('IntersectionObserver' in window)) {
+            revealAll();
+          } else {
+            const io = new IntersectionObserver(entries => {
+              entries.forEach(e => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('is-visible');
+                  io.unobserve(e.target);
+                }
+              });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            const scan = () => {
+              document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => io.observe(el));
+            };
+
+            // Alpine renders x-for blocks after init — scan again on next tick
+            if (this.$nextTick) this.$nextTick(scan);
+            scan();
+            // and a few more times, in case late-rendered nodes appear
+            let passes = 0;
+            const again = window.setInterval(() => {
+              scan();
+              if (++passes > 5) window.clearInterval(again);
+            }, 700);
+          }
 
           this.$watch('success', v => { if (v) this.formOpenedAt = Date.now(); });
         },
