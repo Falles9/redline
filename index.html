@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0F12">
+  <title>REDLINE — автосервис в Коммунарке | Москва, ул. Ясная, 135</title>
+  <meta name="description" content="Автосервис REDLINE в Коммунарке: диагностика, ТО, тормоза, шины и подвеска. Честные цены, гарантия 12 месяцев. Москва, ул. Ясная, 135. Запись онлайн.">
+  <meta property="og:title" content="REDLINE — автосервис в Коммунарке">
+  <meta property="og:description" content="Ремонт и обслуживание за один день. Диагностика, ТО, тормоза, шины. Гарантия 12 месяцев.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://falles9.github.io/redline-auto/">
+  <meta property="og:image" content="https://falles9.github.io/redline-auto/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0F12'/%3E%3Cpath d='M18 44V20h14c6 0 9 3 9 8 0 3.6-1.9 6.1-5.2 7.2L42 44h-6.4l-5.3-8H23v8h-5zm5-12h8c3 0 4.6-1.3 4.6-4s-1.6-4-4.6-4h-8v8z' fill='%23E1252F'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0E0F12',
+            panel: '#16181D',
+            muted: '#9A9DA5',
+            accent: {
+              DEFAULT: '#E1252F',
+              bright: '#F03A43',
+              dark: '#B01A22'
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          fontWeight: {
+            300: '300',
+            400: '400',
+            500: '500',
+            600: '600',
+            700: '700'
+          },
+          opacity: {
+            6: '0.06',
+            8: '0.08',
+            12: '0.12',
+            15: '0.15',
+            25: '0.25',
+            35: '0.35',
+            45: '0.45',
+            65: '0.65',
+            85: '0.85',
+            97: '0.97'
+          },
+          boxShadow: {
+            glow: '0 18px 50px -18px rgba(225,37,47,0.65)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    [x-cloak] { display: none !important; }
+    html { background: #0E0F12; }
+    body { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: rgba(225,37,47,.35); color: #fff; }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 72%);
+    }
+    .text-outline {
+      -webkit-text-stroke: 1px rgba(255,255,255,.14);
+      color: transparent;
+    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .55; cursor: pointer; }
+    select option { color: #0E0F12; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-ink font-sans text-[#F2F2F0] antialiased"
+      x-data="autoApp()"
+      @scroll.window.passive="onScroll()"
+      @keydown.escape.window="mobileOpen = false">
+
+  <!-- icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h2.2l1.6 4-2 1.4a13.6 13.6 0 0 0 7.2 7.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 18.4 20C10.4 19.5 4.5 13.6 4 5.6A2.6 2.6 0 0 1 6.6 3Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-diagnostic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8 20h8M12 16v4M7 11.5l2-2 2 3 2.5-4 1.5 3h2"/></symbol>
+    <symbol id="i-oil" viewBox="0 0 24 24"><path d="M5 13h9l3 3v4H5z"/><path d="M14 15h3l2-3h2M7 13V9h4l2 4"/><path d="M19 5s2 2.2 2 3.6a2 2 0 1 1-4 0C17 7.2 19 5 19 5Z"/></symbol>
+    <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></symbol>
+    <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="m12 3.5 1.6 4M12 20.5l-1.6-4M3.5 12l4-1.6M20.5 12l-4 1.6"/></symbol>
+    <symbol id="i-suspension" viewBox="0 0 24 24"><path d="M12 3v4M9 7h6M9 10h6M9 13h6M9 16h6M12 16v5"/></symbol>
+    <symbol id="i-body" viewBox="0 0 24 24"><path d="M4 15h16l-1.6-5.2A2.6 2.6 0 0 0 15.9 8H8.1a2.6 2.6 0 0 0-2.5 1.8L4 15Z"/><path d="M4 15v4M20 15v4M7 19v1.5M17 19v1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 14h18l-2-6.5A2 2 0 0 0 17.1 6H6.9a2 2 0 0 0-1.9 1.5L3 14Z"/><path d="M3 14v4h3v-2m12 2v-2m3 2v-4"/><circle cx="7" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></symbol>
+  </svg>
+
+  <!-- header -->
+  <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+          :class="scrolled ? 'border-b border-white/10 bg-ink/90 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <a href="#top" class="group flex items-center gap-2.5" aria-label="REDLINE — на главную">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-[15px] font-bold text-white shadow-glow">
+          R
+          <span class="absolute -right-1 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-white/80"></span>
+        </span>
+        <span class="font-display text-[22px] font-600 uppercase leading-none tracking-[0.14em]">REDLINE</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
+        <a href="#services" class="text-[13px] font-medium text-white/65 transition-colors hover:text-white">Услуги</a>
+        <a href="#process" class="text-[13px] font-medium text-white/65 transition-colors hover:text-white">Как работаем</a>
+        <a href="#works" class="text-[13px] font-medium text-white/65 transition-colors hover:text-white">Работы</a>
+        <a href="#prices" class="text-[13px] font-medium text-white/65 transition-colors hover:text-white">Цены</a>
+        <a href="#contacts" class="text-[13px] font-medium text-white/65 transition-colors hover:text-white">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+74951352135" class="hidden items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white sm:flex">
+          <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"></use></svg>
+          +7 (495) 135-21-35
+        </a>
+        <a href="#booking" class="hidden min-h-[42px] items-center justify-center rounded-full bg-accent px-5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-bright sm:inline-flex">Записаться</a>
+        <button type="button" @click="mobileOpen = !mobileOpen" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white lg:hidden" :aria-expanded="mobileOpen" aria-label="Меню">
+          <svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-menu"></use></svg>
+          <svg x-show="mobileOpen" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div x-show="mobileOpen" x-cloak x-transition.opacity class="border-t border-white/10 bg-ink/97 px-4 pb-6 pt-3 backdrop-blur-xl lg:hidden">
+      <nav class="flex flex-col" aria-label="Мобильная навигация">
+        <a href="#services" @click="mobileOpen = false" class="border-b border-white/[0.06] py-3.5 text-sm text-white/75">Услуги</a>
+        <a href="#process" @click="mobileOpen = false" class="border-b border-white/[0.06] py-3.5 text-sm text-white/75">Как работаем</a>
+        <a href="#works" @click="mobileOpen = false" class="border-b border-white/[0.06] py-3.5 text-sm text-white/75">Работы</a>
+        <a href="#prices" @click="mobileOpen = false" class="border-b border-white/[0.06] py-3.5 text-sm text-white/75">Цены</a>
+        <a href="#contacts" @click="mobileOpen = false" class="border-b border-white/[0.06] py-3.5 text-sm text-white/75">Контакты</a>
+      </nav>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="tel:+74951352135" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/12 text-sm font-medium text-white/85">
+          <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"></use></svg>
+          +7 (495) 135-21-35
+        </a>
+        <a href="#booking" @click="mobileOpen = false" class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">Записаться онлайн</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- hero -->
+    <section class="relative overflow-hidden pb-16 pt-[104px] sm:pb-24 sm:pt-[128px]">
+      <div class="pointer-events-none absolute inset-0 grid-bg"></div>
+      <div class="pointer-events-none absolute -right-40 -top-24 h-[520px] w-[520px] rounded-full bg-accent/15 blur-[140px]"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:px-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="h-px w-10 bg-accent"></span>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Автосервис · Коммунарка</p>
+          </div>
+
+          <h1 class="mt-6 font-display text-[clamp(2.6rem,7.2vw,5.2rem)] font-600 uppercase leading-[0.94] tracking-[-0.01em]">
+            Ремонт<br>за один<br><span class="text-accent">день</span>
+          </h1>
+
+          <p class="mt-6 max-w-md text-[15px] leading-7 text-muted">
+            Диагностика, ТО, тормоза, шины и подвеска. Считаем стоимость до начала работ и даём гарантию 12 месяцев.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#booking" class="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-accent px-7 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-accent-bright">
+              Записаться онлайн
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"></use></svg>
+            </a>
+            <a href="#prices" class="inline-flex min-h-[54px] items-center justify-center rounded-full border border-white/15 px-7 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:text-white">Смотреть цены</a>
+          </div>
+
+          <dl class="mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 sm:gap-x-4">
+            <div>
+              <dt class="font-display text-[30px] font-600 leading-none">12</dt>
+              <dd class="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">лет опыта</dd>
+            </div>
+            <div>
+              <dt class="font-display text-[30px] font-600 leading-none">4 800</dt>
+              <dd class="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">авто в год</dd>
+            </div>
+            <div>
+              <dt class="font-display text-[30px] font-600 leading-none">1</dt>
+              <dd class="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">день на работы</dd>
+            </div>
+            <div>
+              <dt class="font-display text-[30px] font-600 leading-none">12 <span class="text-[16px]">мес</span></dt>
+              <dd class="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">гарантии</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="relative">
+          <div class="relative overflow-hidden rounded-[26px] border border-white/10">
+            <img src="img/hero.jpg" alt="Цех автосервиса REDLINE: автомобиль на подъёмнике" width="1200" height="900" class="h-[300px] w-full object-cover sm:h-[420px] lg:h-[520px]" fetchpriority="high">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+              <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-ink/70 px-4 py-3 backdrop-blur">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                </span>
+                <p class="text-xs text-white/80">Сейчас работаем · до 21:00</p>
+              </div>
+              <span class="hidden rounded-full border border-white/10 bg-ink/70 px-3 py-1.5 font-display text-[11px] uppercase tracking-[0.18em] text-white/60 backdrop-blur sm:inline">Москва · Ясная 135</span>
+            </div>
+          </div>
+          <div class="pointer-events-none absolute -left-3 -top-3 hidden h-24 w-24 border-l border-t border-accent/60 sm:block"></div>
+          <div class="pointer-events-none absolute -bottom-3 -right-3 hidden h-24 w-24 border-b border-r border-accent/60 sm:block"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- services -->
+    <section id="services" class="relative border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">01 / Услуги</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Что делаем</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-muted">Работаем с легковыми авто и кроссоверами. Запчасти — оригинал или качественный аналог на выбор.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <template x-for="(s, i) in services" :key="s.name">
+            <article class="reveal group relative flex flex-col rounded-2xl border border-white/[0.08] bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40">
+              <div class="flex items-start justify-between gap-4">
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use :href="'#i-' + s.icon"></use></svg>
+                </span>
+                <span class="font-display text-[11px] uppercase tracking-[0.18em] text-white/25" x-text="'0' + (i + 1)"></span>
+              </div>
+              <h3 class="mt-5 font-display text-[22px] font-500 uppercase leading-tight tracking-[0.01em]" x-text="s.name"></h3>
+              <p class="mt-2 text-[13px] leading-6 text-muted" x-text="s.desc"></p>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4">
+                <div>
+                  <p class="font-display text-xl font-600 text-white" x-text="s.price"></p>
+                  <p class="mt-0.5 text-[11px] text-white/40" x-text="s.duration"></p>
+                </div>
+                <button type="button" @click="bookService(s.name)" class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/12 px-4 text-[12px] font-medium text-white/80 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                  Записаться
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"></use></svg>
+                </button>
+              </div>
+            </article>
+          </template>
+        </div>
+
+        <p class="reveal mt-6 text-center text-xs leading-5 text-white/35">Не нашли свою услугу? Позвоните — посчитаем индивидуально.</p>
+      </div>
+    </section>
+
+    <!-- process -->
+    <section id="process" class="border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">02 / Процесс</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Как работаем</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-muted">Без сюрпризов в счёте: сначала диагностика и смета, потом работы. Всё согласовываем.</p>
+        </div>
+
+        <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <template x-for="(step, i) in steps" :key="step.title">
+            <li class="reveal relative">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/50 bg-accent/10 font-display text-sm font-600 text-accent" x-text="'0' + (i + 1)"></span>
+                <span class="hidden h-px flex-1 bg-gradient-to-r from-white/15 to-transparent lg:block"></span>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-500 uppercase tracking-wide" x-text="step.title"></h3>
+              <p class="mt-2 text-[13px] leading-6 text-muted" x-text="step.text"></p>
+            </li>
+          </template>
+        </ol>
+      </div>
+    </section>
+
+    <!-- works -->
+    <section id="works" class="border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">03 / Работы</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Из цеха</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-muted">Фотографии с реальных работ. Показываем, что и как делаем — без стоковых улыбок.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <template x-for="w in works" :key="w.title">
+            <figure class="reveal group relative overflow-hidden rounded-2xl border border-white/10">
+              <img :src="w.img" :alt="w.alt" width="1100" height="825" loading="lazy"
+                   class="h-[230px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] sm:h-[300px]">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/25 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-5">
+                <p class="font-display text-[11px] uppercase tracking-[0.2em] text-accent" x-text="w.tag"></p>
+                <h3 class="mt-1.5 font-display text-lg font-500 uppercase leading-tight" x-text="w.title"></h3>
+              </figcaption>
+            </figure>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- prices -->
+    <section id="prices" class="border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+          <div class="reveal">
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">04 / Цены</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Прайс<br>без звёздочек</h2>
+            <p class="mt-6 max-w-sm text-sm leading-6 text-muted">Цены на работы фиксированные. Стоимость запчастей согласовываем отдельно — можно привезти свои.</p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"></use></svg>
+                <div>
+                  <p class="text-sm font-medium">Гарантия 12 месяцев</p>
+                  <p class="mt-1 text-xs leading-5 text-muted">На работы и установленные запчасти.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"></use></svg>
+                <div>
+                  <p class="text-sm font-medium">Смета до работ</p>
+                  <p class="mt-1 text-xs leading-5 text-muted">Ничего не делаем без вашего согласия.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div class="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-6">
+              <p class="font-display text-xs uppercase tracking-[0.2em] text-white/60">Услуга</p>
+              <p class="font-display text-xs uppercase tracking-[0.2em] text-white/60">Цена</p>
+            </div>
+            <template x-for="row in prices" :key="row.name">
+              <div class="group flex items-center justify-between gap-4 border-b border-white/[0.06] px-5 py-4 transition-colors last:border-0 hover:bg-white/[0.03] sm:px-6">
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-medium text-white/90" x-text="row.name"></p>
+                  <p class="mt-0.5 text-[11px] text-white/35" x-text="row.duration"></p>
+                </div>
+                <p class="shrink-0 font-display text-[15px] font-500 text-white" x-text="row.price"></p>
+              </div>
+            </template>
+            <div class="border-t border-white/[0.08] px-5 py-4 text-center sm:px-6">
+              <p class="text-[11px] leading-5 text-white/35">Точную стоимость назовём после бесплатной диагностики при записи.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section class="border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">05 / Отзывы</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Говорят клиенты</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 text-accent">
+              <template x-for="n in 5" :key="n">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"></use></svg>
+              </template>
+            </div>
+            <p class="text-sm text-muted">4,9 из 5 · 180+ отзывов</p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <template x-for="r in reviews" :key="r.name">
+            <figure class="reveal flex h-full flex-col rounded-2xl border border-white/[0.08] bg-panel p-6">
+              <div class="flex items-center gap-1 text-accent">
+                <template x-for="n in 5" :key="n">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"></use></svg>
+                </template>
+              </div>
+              <blockquote class="mt-4 flex-1 text-[13px] leading-6 text-white/70" x-text="'«' + r.text + '»'"></blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 border-t border-white/[0.07] pt-4">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 font-display text-sm text-accent" x-text="r.name.charAt(0)"></span>
+                <div>
+                  <p class="text-[13px] font-medium" x-text="r.name"></p>
+                  <p class="text-[11px] text-white/40" x-text="r.car"></p>
+                </div>
+              </figcaption>
+            </figure>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- booking -->
+    <section id="booking" class="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="pointer-events-none absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-accent/10 blur-[120px]"></div>
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+          <div class="reveal">
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">06 / Запись</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Записаться<br>на сервис</h2>
+            <p class="mt-6 max-w-sm text-sm leading-6 text-muted">Оставьте заявку — перезвоним в течение 15 минут, уточним детали и подтвердим время.</p>
+
+            <div class="mt-8 space-y-4 text-sm">
+              <a href="tel:+74951352135" class="flex items-center gap-3 text-white/75 transition-colors hover:text-white">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-accent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"></use></svg>
+                </span>
+                +7 (495) 135-21-35
+              </a>
+              <div class="flex items-center gap-3 text-white/75">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-accent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pin"></use></svg>
+                </span>
+                Москва, ул. Ясная, 135
+              </div>
+              <div class="flex items-center gap-3 text-white/75">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-accent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"></use></svg>
+                </span>
+                Ежедневно 09:00–21:00
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal rounded-[24px] border border-white/10 bg-panel p-5 sm:p-8">
+            <div x-show="!success">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-display text-xl font-500 uppercase tracking-wide">Заявка на сервис</p>
+                <span class="rounded-full border border-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-white/40">2 минуты</span>
+              </div>
+
+              <form class="mt-6" @submit.prevent="submit()" novalidate>
+                <input type="text" x-model="form.company" tabindex="-1" autocomplete="off" aria-hidden="true" class="pointer-events-none absolute left-[-9999px] h-px w-px opacity-0">
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <label class="block sm:col-span-2">
+                    <span class="mb-2 block text-xs font-medium text-white/60">Услуга</span>
+                    <span class="relative block">
+                      <select x-model="form.service" @change="error = ''" required class="block w-full appearance-none rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 pr-10 text-sm text-white outline-none transition focus:border-accent/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15">
+                        <option value="" disabled>Выберите услугу</option>
+                        <template x-for="s in services" :key="s.name">
+                          <option :value="s.name" x-text="s.name + ' — ' + s.price"></option>
+                        </template>
+                        <option value="Другое">Другое / не знаю</option>
+                      </select>
+                      <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </label>
+
+                  <label class="block">
+                    <span class="mb-2 block text-xs font-medium text-white/60">Дата</span>
+                    <input type="date" x-model="form.date" :min="today" :max="maxDate" @input="error = ''" required class="block w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-sm text-white outline-none transition focus:border-accent/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15">
+                  </label>
+
+                  <label class="block">
+                    <span class="mb-2 block text-xs font-medium text-white/60">Время</span>
+                    <span class="relative block">
+                      <select x-model="form.time" @change="error = ''" required class="block w-full appearance-none rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 pr-10 text-sm text-white outline-none transition focus:border-accent/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15">
+                        <option value="" disabled>Выберите время</option>
+                        <template x-for="t in slots" :key="t">
+                          <option :value="t" x-text="t"></option>
+                        </template>
+                      </select>
+                      <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </label>
+
+                  <label class="block">
+                    <span class="mb-2 block text-xs font-medium text-white/60">Имя</span>
+                    <input type="text" x-model.trim="form.name" @input="error = ''" autocomplete="name" maxlength="60" placeholder="Алексей" required class="block w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-accent/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15">
+                  </label>
+
+                  <label class="block">
+                    <span class="mb-2 block text-xs font-medium text-white/60">Телефон</span>
+                    <input type="tel" x-model.trim="form.phone" @input="error = ''" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+7 (___) ___-__-__" required class="block w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-accent/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/15">
+                  </label>
+                </div>
+
+                <p x-show="error" x-cloak x-text="error" class="mt-4 rounded-xl border border-accent/25 bg-accent/10 px-4 py-3 text-xs leading-5 text-[#FFB4B8]" role="alert" aria-live="polite"></p>
+
+                <button type="submit" :disabled="sending" class="mt-5 inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-accent-bright disabled:cursor-wait disabled:opacity-80">
+                  <span x-show="!sending" class="inline-flex items-center gap-2.5">
+                    Отправить заявку
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"></use></svg>
+                  </span>
+                  <span x-show="sending" x-cloak class="inline-flex items-center gap-2.5">
+                    Отправляем
+                    <span class="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
+                  </span>
+                </button>
+
+                <p class="mt-3 px-2 text-center text-[10px] leading-4 text-white/30">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных. Только подтверждение записи, без рассылок.</p>
+              </form>
+            </div>
+
+            <div x-show="success" x-cloak x-transition class="py-4 text-center" aria-live="polite">
+              <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-accent/12">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-glow">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"></use></svg>
+                </span>
+              </div>
+              <p class="mt-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Заявка принята</p>
+              <h3 class="mt-2 font-display text-[clamp(1.8rem,4vw,2.6rem)] font-600 uppercase leading-none">
+                Ждём вас, <span class="text-accent" x-text="form.name.trim().split(' ')[0]"></span>
+              </h3>
+              <p class="mx-auto mt-4 max-w-sm text-[13px] leading-6 text-muted">
+                Записали на <strong class="font-medium text-white" x-text="form.service"></strong><br>
+                <strong class="font-medium text-white" x-text="prettyDate"></strong> в <strong class="font-medium text-white" x-text="form.time"></strong>.
+              </p>
+
+              <div class="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left sm:px-5">
+                <div>
+                  <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">Номер заявки</p>
+                  <p class="mt-1 font-display text-lg font-600" x-text="ref"></p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">Где</p>
+                  <p class="mt-1 text-[11px] font-medium leading-4 text-white/60">Ясная, 135<br>Москва</p>
+                </div>
+              </div>
+
+              <button type="button" @click="reset()" class="mt-5 inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-white/10 text-sm font-medium text-white transition-colors hover:bg-white/15">Отправить ещё одну</button>
+              <p class="mt-3 text-[10px] leading-4 text-white/30">Если планы изменятся — просто позвоните: <a href="tel:+74951352135" class="underline underline-offset-2 hover:text-white/60">+7 (495) 135-21-35</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- contacts -->
+    <section id="contacts" class="border-t border-white/[0.06] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div class="reveal">
+            <p class="font-display text-[12px] uppercase tracking-[0.24em] text-accent">07 / Контакты</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,4.6vw,3.2rem)] font-600 uppercase leading-none">Приезжайте</h2>
+
+            <div class="mt-8 space-y-6">
+              <div class="flex items-start gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pin"></use></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-white/40">Адрес</p>
+                  <p class="mt-1 text-[15px] font-medium">Москва, р-н Коммунарка, ул. Ясная, 135</p>
+                  <p class="mt-1 text-xs text-white/40">Въезд с Ясной, парковка перед боксами</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"></use></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-white/40">Режим работы</p>
+                  <p class="mt-1 text-[15px] font-medium">Ежедневно 09:00–21:00</p>
+                  <p class="mt-1 text-xs text-white/40">Приём автомобилей до 20:00</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"></use></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-white/40">Телефон</p>
+                  <a href="tel:+74951352135" class="mt-1 block text-[15px] font-medium transition-colors hover:text-accent">+7 (495) 135-21-35</a>
+                  <p class="mt-1 text-xs text-white/40">Звонки и WhatsApp</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AF%D1%81%D0%BD%D0%B0%D1%8F%2C%20135" target="_blank" rel="noopener" class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-bright">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-route"></use></svg>
+                Проложить маршрут
+              </a>
+              <a href="tel:+74951352135" class="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:text-white">Позвонить</a>
+            </div>
+          </div>
+
+          <div class="reveal overflow-hidden rounded-[24px] border border-white/10 bg-panel">
+            <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AF%D1%81%D0%BD%D0%B0%D1%8F%2C%20135" target="_blank" rel="noopener" class="group relative block">
+              <div class="grid-bg relative flex h-[300px] items-center justify-center sm:h-[420px]">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent"></div>
+                <div class="relative flex flex-col items-center px-6 text-center">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-glow">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pin"></use></svg>
+                  </span>
+                  <p class="mt-4 font-display text-xl font-500 uppercase tracking-wide">Ясная, 135</p>
+                  <p class="mt-1 text-xs text-white/45">Коммунарка · Москва</p>
+                  <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs text-white/70 transition-colors group-hover:border-accent/60 group-hover:text-white">
+                    Открыть на карте
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"></use></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+            <div class="flex items-center justify-between gap-4 border-t border-white/[0.08] px-5 py-4">
+              <p class="text-[11px] text-white/40">Ориентир: ЖК «Коммунарка», вход со стороны улицы</p>
+              <span class="shrink-0 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium text-emerald-300">Открыто</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="border-t border-white/[0.08] py-10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">R</span>
+          <span class="font-display text-lg font-600 uppercase tracking-[0.16em]">REDLINE</span>
+        </a>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-white/45" aria-label="Навигация в подвале">
+          <a href="#services" class="transition-colors hover:text-white">Услуги</a>
+          <a href="#works" class="transition-colors hover:text-white">Работы</a>
+          <a href="#prices" class="transition-colors hover:text-white">Цены</a>
+          <a href="#booking" class="transition-colors hover:text-white">Запись</a>
+          <a href="#contacts" class="transition-colors hover:text-white">Контакты</a>
+        </nav>
+      </div>
+      <p class="max-w-3xl text-[10px] leading-4 text-white/20">
+        Концепт-проект для портфолио. Фотографии — Wikimedia Commons: Madridsocialhub (CC BY-SA 4.0), The359 (CC BY-SA 3.0), SIGAUS (CC BY-SA 4.0), HopsonRoad (CC BY-SA 4.0), Arp (public domain).
+      </p>
+      <div class="flex flex-col justify-between gap-2 border-t border-white/[0.06] pt-6 text-[11px] text-white/30 sm:flex-row">
+        <p>© 2026 REDLINE. Автосервис в Коммунарке.</p>
+        <p>Москва, ул. Ясная, 135 · ежедневно 09:00–21:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function autoApp() {
+      return {
+        scrolled: false,
+        mobileOpen: false,
+
+        sending: false,
+        success: false,
+        error: '',
+        ref: '',
+        formOpenedAt: 0,
+
+        today: '',
+        maxDate: '',
+
+        form: {
+          service: '',
+          date: '',
+          time: '',
+          name: '',
+          phone: '',
+          company: ''
+        },
+
+        services: [
+          { name: 'Диагностика', desc: 'Компьютерная и визуальная проверка узлов, поиск причин ошибок.', price: 'от 1 500 ₽', duration: '40 минут', icon: 'diagnostic' },
+          { name: 'Замена масла', desc: 'Моторное масло и фильтр. Подбор по допускам производителя.', price: 'от 2 500 ₽', duration: '30 минут', icon: 'oil' },
+          { name: 'Тормозная система', desc: 'Колодки, диски, суппорты, прокачка и проверка ABS.', price: 'от 3 500 ₽', duration: '1–2 часа', icon: 'brake' },
+          { name: 'Шиномонтаж', desc: 'Сезонная замена, балансировка, правка дисков.', price: 'от 1 800 ₽', duration: '40 минут', icon: 'tire' },
+          { name: 'Подвеска', desc: 'Амортизаторы, рычаги, сайлентблоки, развал-схождение.', price: 'от 3 500 ₽', duration: 'от 2 часов', icon: 'suspension' },
+          { name: 'Кузовной ремонт', desc: 'Полировка, локальная покраска, устранение вмятин.', price: 'по расчёту', duration: 'от 1 дня', icon: 'body' }
+        ],
+
+        steps: [
+          { title: 'Заявка', text: 'Оставляете заявку на сайте или звоните. Уточняем задачу и удобное время.' },
+          { title: 'Диагностика', text: 'Осматриваем авто, находим причину и считаем смету.' },
+          { title: 'Ремонт', text: 'Согласовываем работы и запчасти. Делаем в оговорённый срок.' },
+          { title: 'Выдача', text: 'Проверяем результат, выдаём гарантию 12 месяцев и рекомендации.' }
+        ],
+
+        works: [
+          { img: 'img/brakes.jpg', alt: 'Замена тормозного суппорта', tag: 'Тормоза', title: 'BMW 3 · диски и колодки' },
+          { img: 'img/oil.jpg', alt: 'Замена моторного масла', tag: 'ТО', title: 'Kia Rio · плановое ТО' },
+          { img: 'img/tires.jpg', alt: 'Шиномонтаж и балансировка', tag: 'Шины', title: 'Skoda Octavia · комплект' },
+          { img: 'img/diagnostics.jpg', alt: 'Компьютерная диагностика автомобиля', tag: 'Диагностика', title: 'VW Tiguan · поиск ошибки' }
+        ],
+
+        prices: [
+          { name: 'Компьютерная диагностика', duration: '40 минут', price: '1 500 ₽' },
+          { name: 'Замена моторного масла', duration: '30 минут', price: '2 500 ₽' },
+          { name: 'Замена тормозных колодок (ось)', duration: '1 час', price: '3 500 ₽' },
+          { name: 'Замена тормозных дисков (ось)', duration: '2 часа', price: '6 000 ₽' },
+          { name: 'Шиномонтаж, комплект 17"', duration: '40 минут', price: '1 800 ₽' },
+          { name: 'Развал-схождение', duration: '1 час', price: '3 000 ₽' },
+          { name: 'Замена амортизатора', duration: '1,5 часа', price: 'от 3 500 ₽' },
+          { name: 'Кузовной ремонт', duration: 'от 1 дня', price: 'по расчёту' }
+        ],
+
+        reviews: [
+          { name: 'Алексей', car: 'BMW 3', text: 'Приехал с стуком в передней подвеске. Нашли за час, показали изношенные сайлентблоки, поменяли в тот же день. Цена совпала со сметой.' },
+          { name: 'Марина', car: 'Kia Rio', text: 'Делала ТО перед дальней поездкой. Всё быстро, масло и фильтры показали, старые отдали. Понравилось, что не навязывали лишнего.' },
+          { name: 'Дмитрий', car: 'Skoda Octavia', text: 'Записался онлайн вечером, утром уже приняли. Тормоза сделали за два часа, дали гарантию. Буду приезжать дальше.' }
+        ],
+
+        get slots() {
+          const out = [];
+          for (let m = 9 * 60; m <= 20 * 60 + 30; m += 30) {
+            const h = String(Math.floor(m / 60)).padStart(2, '0');
+            const mm = String(m % 60).padStart(2, '0');
+            out.push(h + ':' + mm);
+          }
+          return out;
+        },
+
+        get prettyDate() {
+          if (!this.form.date) return '';
+          const d = new Date(this.form.date + 'T00:00:00');
+          if (isNaN(d)) return this.form.date;
+          return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+        },
+
+        init() {
+          this.onScroll();
+
+          const now = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          this.today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+          const max = new Date(now.getTime() + 60 * 24 * 3600 * 1000);
+          this.maxDate = max.getFullYear() + '-' + pad(max.getMonth() + 1) + '-' + pad(max.getDate());
+
+          this.formOpenedAt = Date.now();
+
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+          this.$watch('success', v => { if (v) this.formOpenedAt = Date.now(); });
+        },
+
+        onScroll() {
+          this.scrolled = window.scrollY > 16;
+        },
+
+        bookService(name) {
+          this.form.service = name;
+          this.success = false;
+          this.error = '';
+          const el = document.getElementById('booking');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          this.formOpenedAt = Date.now();
+        },
+
+        async submit() {
+          if (this.sending) return;
+          this.error = '';
+
+          if (!this.form.service) { this.error = 'Выберите услугу.'; return; }
+          if (!this.form.date) { this.error = 'Выберите дату.'; return; }
+          if (!this.form.time) { this.error = 'Выберите время.'; return; }
+          if (this.form.name.trim().length < 2) { this.error = 'Укажите имя.'; return; }
+
+          const digits = this.form.phone.replace(/\D/g, '');
+          if (digits.length < 10 || digits.length > 15) {
+            this.error = 'Проверьте телефон — нужно 10–15 цифр.';
+            return;
+          }
+
+          if (this.form.company) { this.error = 'Не удалось отправить. Попробуйте ещё раз.'; return; }
+          if (this.formOpenedAt && Date.now() - this.formOpenedAt < 2500) {
+            this.error = 'Секунду, проверяем данные…';
+            return;
+          }
+
+          const today = new Date().toISOString().slice(0, 10);
+          let lastSent = 0, sentToday = 0;
+          try {
+            lastSent = Number(localStorage.getItem('rl_last') || 0);
+            const stat = JSON.parse(localStorage.getItem('rl_stat') || '{}');
+            if (stat.date === today) sentToday = Number(stat.count || 0);
+          } catch (e) {}
+
+          if (Date.now() - lastSent < 60000) { this.error = 'Заявка уже отправлена. Повторить можно через минуту.'; return; }
+          if (sentToday >= 7) { this.error = 'Слишком много заявок с этого устройства. Позвоните нам: +7 (495) 135-21-35.'; return; }
+
+          this.ref = 'ЗР-' + Math.floor(1000 + Math.random() * 9000);
+          this.sending = true;
+
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 12000);
+          try {
+            await fetch('https://script.google.com/macros/s/AKfycbyBAm0AGJBRWGWfaryjlAxYSZdJ_abz0idR03-tr7E3bsC6ufy62WP6-30nLTlCtCbB7g/exec', {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                name: this.form.name,
+                phone: this.form.phone,
+                guests: this.form.service,
+                time: this.prettyDate + ', ' + this.form.time,
+                ref: this.ref,
+                page: location.href
+              }),
+              signal: controller.signal
+            });
+
+            this.success = true;
+
+            try {
+              localStorage.setItem('rl_last', String(Date.now()));
+              let count = 0;
+              const stat = JSON.parse(localStorage.getItem('rl_stat') || '{}');
+              if (stat.date === today) count = Number(stat.count || 0);
+              localStorage.setItem('rl_stat', JSON.stringify({ date: today, count: count + 1 }));
+            } catch (e) {}
+          } catch (e) {
+            this.error = 'Не удалось отправить заявку. Позвоните: +7 (495) 135-21-35.';
+          } finally {
+            window.clearTimeout(timer);
+            this.sending = false;
+          }
+        },
+
+        reset() {
+          this.success = false;
+          this.error = '';
+          this.ref = '';
+          this.form = { service: '', date: '', time: '', name: '', phone: '', company: '' };
+          this.formOpenedAt = Date.now();
+        }
+      };
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>
