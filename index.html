@@ -814,10 +814,14 @@
               body: JSON.stringify({
                 name: this.form.name,
                 phone: this.form.phone,
+                service: this.form.service,
+                date: this.prettyDate,
+                timeSlot: this.form.time,
                 guests: this.form.service,
                 time: this.prettyDate + ', ' + this.form.time,
                 ref: this.ref,
-                page: location.href
+                page: location.href,
+                company: this.form.company
               }),
               signal: controller.signal
             });
