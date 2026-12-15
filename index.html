@@ -470,7 +470,12 @@
 
                 <p x-show="error" x-cloak x-text="error" class="mt-4 rounded-xl border border-accent/25 bg-accent/10 px-4 py-3 text-xs leading-5 text-[#FFB4B8]" role="alert" aria-live="polite"></p>
 
-                <button type="submit" :disabled="sending" class="mt-5 inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-accent-bright disabled:cursor-wait disabled:opacity-80">
+                <label class="mt-5 flex cursor-pointer items-start gap-2.5 px-1 text-[11px] leading-4 text-white/45">
+                  <input type="checkbox" x-model="form.agree" @change="error = ''" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#E1252F]">
+                  <span>Согласен с <a href="privacy.html" target="_blank" rel="noopener" class="text-white/70 underline underline-offset-2 transition-colors hover:text-white">политикой обработки персональных данных</a></span>
+                </label>
+
+                <button type="submit" :disabled="sending" class="mt-4 inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-accent-bright disabled:cursor-wait disabled:opacity-80">
                   <span x-show="!sending" class="inline-flex items-center gap-2.5">
                     Отправить заявку
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"></use></svg>
@@ -480,11 +485,6 @@
                     <span class="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
                   </span>
                 </button>
-
-                <label class="mt-4 flex cursor-pointer items-start gap-2.5 px-1 text-[11px] leading-4 text-white/45">
-                  <input type="checkbox" x-model="form.agree" @change="error = ''" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#E1252F]">
-                  <span>Согласен с <a href="privacy.html" target="_blank" rel="noopener" class="text-white/70 underline underline-offset-2 transition-colors hover:text-white">политикой обработки персональных данных</a></span>
-                </label>
               </form>
             </div>
 
